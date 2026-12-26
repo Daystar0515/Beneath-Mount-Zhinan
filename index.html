@@ -12,8 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="指南山腳下">
 <meta name="application-name" content="指南山腳下">
-<meta name="theme-color" content="#f1f3ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11181a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
 <style>
 :root{
   /* 大學校園：黑板、紅磚校舍、公佈欄上的紙張 */
@@ -242,10 +242,132 @@ ul{line-height:1.6}
 @media (max-width:380px){h1{font-size:36px}.stat span{font-size:11px}.stamp{width:66px;height:66px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style id="v3">
+:root{
+  --bg:#f4f6fa;--grid:transparent;--paper:#ffffff;--ink:#18202f;--muted:#5b6784;--line:#dbe2ee;--rule:#b9c6e0;--edge:#1f3a6e;
+  --board:#1f3a6e;--board2:#16294f;--chalk:#ffffff;--chalk-dim:rgba(255,255,255,.75);--chalk-line:rgba(255,255,255,.3);--tray:#3b5ba0;--tray2:#2f4b87;
+  --brick:#1f3a6e;--brick-soft:#e8eef9;--primary:#1f3a6e;--primary-h:#2a4a8a;--primary-d:#152a52;
+  --yellow:#9db8ec;--note:#eaf0fb;--hl:rgba(31,58,110,.13);--goldink:#1f3a6e;
+  --good:#177a52;--good-soft:#dcf1e6;--bad:#b23a2a;--bad-soft:#fbe9e5;--orange:#8a5a14;--field:#f4f7fc;--warm:#8a5a14;
+  --sky1:#dbe7fb;--sky2:#f2f6fd;--hill1:#b9cdee;--hill2:#8fa9d9;--hill3:#5073b3;--grass:#9db8e6;--bk:#3b5ba0;--bk2:#2f4b87;--trim:#ffffff;--roof:#22345f;--win:#2b3a5f;--sun:#ffd84d;--cloud:#ffffff;--track:#6d86bd;
+  --pbar:#e3e9f4;--shadow:0 1px 2px rgba(31,58,110,.07),0 10px 26px -16px rgba(31,58,110,.32);
+  --accent:var(--bad);--blue:var(--brick);--blue-soft:var(--brick-soft);--green:var(--brick);--green2:var(--good);--gtext:var(--brick);--soft:var(--brick-soft);--gold:var(--orange);--redsoft:var(--bad-soft);--goldsoft:var(--note);color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1322;--grid:transparent;--paper:#141c31;--ink:#e8edf8;--muted:#9aa7c4;--line:#26314d;--rule:#3b4a70;--edge:#7f9fe0;
+  --board:#1b2d57;--board2:#14234a;--tray:#2f4b87;--tray2:#24407a;
+  --brick:#9db8ec;--brick-soft:#1a2644;--primary:#3a5fb0;--primary-h:#4a72c8;--primary-d:#27437f;
+  --yellow:#9db8ec;--note:#1a2644;--hl:rgba(157,184,236,.2);--goldink:#cfe0ff;
+  --good:#5fd3a0;--good-soft:#14342a;--bad:#ff9a8a;--bad-soft:#3a1f1b;--orange:#ffc27a;--field:#101728;--warm:#ffc27a;
+  --sky1:#0f1a33;--sky2:#162347;--hill1:#233b6b;--hill2:#1b2f58;--hill3:#14244a;--grass:#1d3566;--bk:#3b5ba0;--bk2:#2f4b87;--trim:#cfd8ee;--roof:#101a33;--win:#ffd84d;--sun:#f5e7a6;--cloud:#243558;--track:#2f4b87;
+  --pbar:#222d48;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.7);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0d1322;--grid:transparent;--paper:#141c31;--ink:#e8edf8;--muted:#9aa7c4;--line:#26314d;--rule:#3b4a70;--edge:#7f9fe0;
+  --board:#1b2d57;--board2:#14234a;--tray:#2f4b87;--tray2:#24407a;
+  --brick:#9db8ec;--brick-soft:#1a2644;--primary:#3a5fb0;--primary-h:#4a72c8;--primary-d:#27437f;
+  --yellow:#9db8ec;--note:#1a2644;--hl:rgba(157,184,236,.2);--goldink:#cfe0ff;
+  --good:#5fd3a0;--good-soft:#14342a;--bad:#ff9a8a;--bad-soft:#3a1f1b;--orange:#ffc27a;--field:#101728;--warm:#ffc27a;
+  --sky1:#0f1a33;--sky2:#162347;--hill1:#233b6b;--hill2:#1b2f58;--hill3:#14244a;--grass:#1d3566;--bk:#3b5ba0;--bk2:#2f4b87;--trim:#cfd8ee;--roof:#101a33;--win:#ffd84d;--sun:#f5e7a6;--cloud:#243558;--track:#2f4b87;
+  --pbar:#222d48;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.7);color-scheme:dark;}
+
+body{background-image:none}
+.card{border-radius:14px;box-shadow:var(--shadow)}
+main>.card:first-child:not(.hero)::before,.tip::before{display:none!important}
+main{max-width:none;margin:0;padding:18px 14px calc(72px + env(safe-area-inset-bottom))}
+#shell{max-width:640px;margin:0 auto}
+#side{display:none}
+@media (min-width:1024px){
+ #shell{display:grid;grid-template-columns:344px minmax(0,1fr);gap:28px;max-width:1140px;padding:0 20px}
+ #side:not([hidden]){display:block;position:sticky;top:60px;align-self:start;padding-top:18px}
+ main{max-width:720px;padding-top:18px}
+ #hud .hb .phone-btn{display:none!important}}
+.btn{border:1.5px solid var(--line);box-shadow:none;border-radius:12px}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-h)}
+/* 頂端細狀態列 */
+#hud{position:sticky;top:0;z-index:30;background:var(--paper)!important;background-image:none!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+#hud .hb{display:flex;align-items:center;gap:14px;max-width:1140px;margin:0 auto;padding:8px 16px;font-size:13.5px}
+#hud .hb .lbl{display:flex;align-items:center;gap:7px;font-weight:800}
+#hud .hb .lbl .logo{width:22px;height:22px}
+#hud .hb .sp{margin-left:auto}
+#hud .hb .c2{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-variant-numeric:tabular-nums}
+#hud .hb .hbtn{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:5px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-weight:700}
+#hud .hprog{height:3px;background:var(--pbar)}#hud .hprog i{display:block;height:100%;background:var(--primary);transition:width .4s}
+/* 事件 */
+.evart{display:flex;align-items:center;gap:12px;margin:-6px -4px 14px;padding:16px 18px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#1f3a6e,#3b5ba0);position:relative;overflow:hidden}
+.evart:after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+.evart .e1{font-size:36px;line-height:1}.evart .e2{font-size:12.5px;letter-spacing:.1em;opacity:.88}
+.orow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;font-weight:600;line-height:1.5}
+.orow:hover,.orow:focus-visible{border-color:var(--primary);background:var(--brick-soft)}
+.orow:active{transform:scale(.995)}
+.orow .olab{flex:1 1 55%}.orow small{flex-basis:100%;font-weight:400;color:var(--muted);font-size:12.5px}
+.rate{display:inline-flex;align-items:center;gap:6px;font:800 12.5px/1 var(--num);padding:6px 10px;border-radius:999px;background:var(--field);border:1px solid var(--line);white-space:nowrap}
+.rate i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.rate.g{background:color-mix(in srgb,#1fae6e 15%,var(--paper));border-color:color-mix(in srgb,#1fae6e 42%,var(--paper))}.rate.g i{background:#1fae6e}
+.rate.y{background:color-mix(in srgb,#e6b422 17%,var(--paper));border-color:color-mix(in srgb,#e6b422 48%,var(--paper))}.rate.y i{background:#e6b422}
+.rate.r{background:color-mix(in srgb,#e0533d 14%,var(--paper));border-color:color-mix(in srgb,#e0533d 42%,var(--paper))}.rate.r i{background:#e0533d}
+.rate.n{color:var(--muted);font-weight:700}
+/* 學生證 */
+.sid{position:relative;overflow:hidden;color:#fff;border-radius:16px;padding:14px 16px 12px;margin-bottom:14px;background:linear-gradient(155deg,#1f3a6e,#2f559c);box-shadow:var(--shadow)}
+.sid:after{content:"";position:absolute;right:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,255,255,.07)}
+.sid .top{display:flex;gap:10px;align-items:center}.sid .top .logo{width:34px;height:34px}.sid .top b{display:block;letter-spacing:.3em;font-size:15px}.sid .top small{font:600 9px var(--num);letter-spacing:.3em;opacity:.7}
+.sid .bd{display:flex;gap:12px;margin:14px 0 12px;position:relative;z-index:1}
+.sid .pt{width:56px;height:70px;border-radius:8px;background:rgba(255,255,255,.16);display:grid;place-items:center;font:800 26px var(--kai)}
+.sid .nm{font:800 22px/1.2 var(--kai);letter-spacing:.14em}.sid .dp{font-size:12.5px;opacity:.88;margin-top:4px;line-height:1.5}
+.sid .no{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font:700 14px/1 var(--num);letter-spacing:.14em;background:rgba(255,255,255,.13);border-radius:8px;padding:8px 10px}.sid .no span{font:600 10px var(--num);letter-spacing:.2em;opacity:.75}
+/* 遊戲內手機 */
+.phone{border:8px solid #0f1830;border-radius:34px;background:#0f1830;box-shadow:0 18px 40px -20px rgba(15,24,48,.6);overflow:hidden}
+.pscr{background:var(--paper);color:var(--ink);height:540px;overflow:auto;border-radius:24px}
+.pbar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+.pbar b{flex:1;font-size:15px}.pbar button{border:0;background:var(--field);border-radius:9px;padding:5px 10px;cursor:pointer;font-weight:700}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;padding:18px 12px}
+.ptile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink)}
+.ptile i{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;font-style:normal;font-size:27px;background:linear-gradient(145deg,#3b5ba0,#1f3a6e);box-shadow:0 4px 10px -4px rgba(31,58,110,.6)}
+.ptile:nth-child(2n) i{background:linear-gradient(145deg,#4a6fb8,#2a4a8a)}.ptile:nth-child(3n) i{background:linear-gradient(145deg,#2f559c,#16294f)}.ptile:nth-child(5n) i{background:linear-gradient(145deg,#5f7fc4,#2f4b87)}
+.pwelcome{padding:14px 16px 0;font-size:12.5px;color:var(--muted)}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px}.prow span:last-child{text-align:right;font-weight:700}
+.pbal{font:800 36px/1.2 var(--num);padding:18px 16px 6px}.psub{padding:0 16px 10px;color:var(--muted);font-size:12.5px}
+.pst{display:grid;grid-template-columns:52px 1fr 30px;gap:8px;align-items:center;padding:4px 16px;font-size:13px}
+.pst .bar{height:7px;border-radius:5px;background:var(--pbar);overflow:hidden}.pst .bar i{display:block;height:100%;background:linear-gradient(90deg,#5f7fc4,#1f3a6e)}.pst em{font-style:normal;font-weight:800;text-align:right}
+.bub{background:var(--brick-soft);border-radius:14px 14px 14px 4px;margin:8px 14px;padding:9px 12px;font-size:13.5px;line-height:1.6;max-width:92%}
+.pph{margin:6px 14px;padding:10px 12px;border-radius:12px;background:var(--field);border:1px solid var(--line);font-size:13.5px}.pph small{display:block;color:var(--muted)}
+.pcal{padding:6px 16px 14px}.pcal div{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;color:var(--muted)}.pcal div i{width:10px;height:10px;border-radius:50%;border:2px solid var(--rule);flex:none}
+.pcal div.done{color:var(--ink)}.pcal div.done i{background:var(--primary);border-color:var(--primary)}.pcal div.now{color:var(--primary);font-weight:800}.pcal div.now i{border-color:var(--primary);background:var(--paper);box-shadow:0 0 0 3px var(--hl)}
+.pbtns{padding:8px 14px;display:grid;gap:8px}.pbtns .btn{margin:0;min-height:44px;text-align:center}
+.panel.phone-ov{z-index:40;align-items:stretch;background:rgba(13,19,34,.55)}
+.panel.phone-ov .pscr{height:100dvh;max-width:600px;margin:0 auto;width:100%;border-radius:0}
+@media (min-width:700px){.panel.phone-ov{align-items:center}.panel.phone-ov .pscr{height:min(760px,92dvh);border-radius:24px}}
+/* 畢業證書 */
+.cert3{position:relative;background:#fdfdff;border:3px double #1f3a6e;border-radius:8px;padding:14px;overflow:hidden;color:#1b2540;margin-bottom:16px;box-shadow:var(--shadow);background-image:repeating-radial-gradient(circle at 50% 42%,rgba(31,58,110,.055) 0 1px,transparent 1px 8px)}
+.cert3:before{content:"";position:absolute;inset:7px;border:1px solid #5f7fc4;pointer-events:none;border-radius:3px}
+.cert3 .cn{position:absolute;width:34px;height:34px}.cert3 .cn svg{width:100%;height:100%}
+.cert3 .c1{top:9px;left:9px}.cert3 .c2{top:9px;right:9px;transform:scaleX(-1)}.cert3 .c3{bottom:9px;left:9px;transform:scaleY(-1)}.cert3 .c4{bottom:9px;right:9px;transform:scale(-1,-1)}
+.cert3 .wm{position:absolute;left:50%;top:44%;width:260px;height:260px;margin:-130px 0 0 -130px;opacity:.07}
+.cert3 .ct{position:relative;text-align:center;padding:20px 10px 6px}
+.cert3 .crest{width:54px;height:54px;margin:0 auto 6px}
+.cert3 .sch{font-size:13px;letter-spacing:.42em;color:#1f3a6e;font-weight:700;margin-right:-.42em}
+.cert3 .en{font:600 9.5px/1 var(--num);letter-spacing:.38em;color:#6b789a;margin:4px -.38em 12px 0}
+.cert3 h1{font:800 30px/1.2 var(--kai);letter-spacing:.5em;margin:0 -.5em 2px 0;color:#1f3a6e}
+.cert3 .dp2{font:600 9.5px/1 var(--num);letter-spacing:.5em;color:#5f7fc4;margin:0 -.5em 14px 0}
+.cert3 .no2{position:absolute;right:42px;top:22px;font:600 9px/1.5 monospace;color:#6b789a;text-align:right;letter-spacing:.06em}
+.cert3 .nm3{font:800 28px/1.3 var(--kai);letter-spacing:.2em;margin:4px 0 8px;display:inline-block;border-bottom:1px solid #1f3a6e;padding:0 18px 2px}
+.cert3 .tx{font-size:13.5px;line-height:2.05;color:#2b3550;margin:0 8px}.cert3 .tx b{color:#1f3a6e}
+.cert3 .hon{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.cert3 .hon span{font-size:11.5px;color:#1f3a6e;border:1px solid #b9c6e0;border-radius:999px;padding:1px 9px;background:#f4f7fc}
+.cert3 .dt{margin:12px 0 0;font-size:12px;color:#5b6784;letter-spacing:.08em}
+.cert3 .sg{display:flex;justify-content:space-between;align-items:flex-end;margin:18px 6px 6px}
+.cert3 .sg .l{font-size:11px;color:#5b6784;line-height:1.9;width:96px}.cert3 .sg .l i{display:block;border-bottom:1px solid #8a96ad;margin-bottom:2px;height:22px}
+.cert3 .seal{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5f7fc4,#1f3a6e 62%,#152a52);display:grid;place-items:center;color:#fff;font:800 11px/1.25 var(--kai);text-align:center;box-shadow:0 2px 6px rgba(21,42,82,.4),inset 0 0 0 3px rgba(255,255,255,.3),inset 0 0 0 4px rgba(21,42,82,.5)}
+.cert3 .tal{position:absolute;left:22px;bottom:110px;width:46px;height:46px;border:2px solid #b4261b;border-radius:50%;display:grid;place-items:center;color:#b4261b;font-weight:800;font-size:10px;line-height:1.2;transform:rotate(-12deg);opacity:.85;text-align:center}
+@media (min-width:700px){.cert3{padding:20px}.cert3 h1{font-size:38px}.cert3 .tx{font-size:15.5px;margin:0 50px}.cert3 .cn{width:44px;height:44px}.cert3 .tal{bottom:90px;left:50px;width:54px;height:54px;font-size:11px}}
+/* 日後談章節 */
+.chap{position:relative;padding-left:18px;margin:0 0 4px}.chap:before{content:"";position:absolute;left:4px;top:8px;bottom:-4px;border-left:2px solid var(--line)}.chap:last-of-type:before{display:none}
+.chap .tm{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--primary);border-radius:999px;padding:2px 11px;margin-bottom:6px;position:relative}
+.chap .tm:before{content:"";position:absolute;left:-19px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid var(--paper)}
+.chap p{margin:0 0 9px;font-size:14.5px;line-height:1.95}
+</style>
+
 </head>
 <body>
 <header id="hud" hidden></header>
-<main id="app"></main>
+<div id="shell"><aside id="side" hidden></aside><main id="app"></main></div>
 <div id="panel"></div>
 <script>
 'use strict';
@@ -1445,20 +1567,51 @@ const ICON={'snowflake':'<path d="M227.65,149.14a12,12,0,0,1-8.79,14.51l-20.67,5
 'medal':'<path d="M220,96A92,92,0,1,0,68,165.69V240a12,12,0,0,0,17.37,10.73L128,229.42l42.64,21.31A12,12,0,0,0,188,240V165.69A91.86,91.86,0,0,0,220,96ZM60,96a68,68,0,1,1,68,68A68.07,68.07,0,0,1,60,96ZM164,220.59l-30.64-15.32a12,12,0,0,0-10.74,0L92,220.58V180.66a92,92,0,0,0,72,0ZM128,148A52,52,0,1,0,76,96,52.06,52.06,0,0,0,128,148Zm0-80a28,28,0,1,1-28,28A28,28,0,0,1,128,68Z"/>'};
 function ico(n){return '<svg class="i" viewBox="0 0 256 256" aria-hidden="true">'+ICON[n]+'</svg>';}
 /* 遊戲標誌：雙峰指南山、山腳下的紅磚鐘塔、太陽，底下是粉筆槽 */
-const LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#23473c"/><path d="M6 49 23 22 32 34 43 16 58 49Z" fill="#f2f4ea"/><path d="M27 34h10v15H27zM24.5 34.4 32 25l7.5 9.4z" fill="#c4432b"/><circle cx="32" cy="39" r="2.4" fill="#f2f4ea"/><circle cx="15" cy="15" r="4.5" fill="#ffd84d"/><path d="M6 49h52v4H6z" fill="#a8733a"/></svg>';
+const LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3a6e"/><path d="M6 49 23 22 32 34 43 16 58 49Z" fill="#ffffff"/><path d="M27 34h10v15H27zM24.5 34.4 32 25l7.5 9.4z" fill="#8fb0ee"/><circle cx="32" cy="39" r="2.4" fill="#1f3a6e"/><circle cx="15" cy="15" r="4.5" fill="#cfe0ff"/><path d="M6 49h52v4H6z" fill="#5f7fc4"/></svg>';
 function seasonIcon(l){return ico(/寒假/.test(l)?'snowflake':/暑假/.test(l)?'sun':/上學期/.test(l)?'leaf':/下學期/.test(l)?'flower':/海外/.test(l)?'airplane-tilt':'graduation-cap');}
 function moodIcon(v){return ico(v>=65?'smiley':v>=35?'smiley-meh':'smiley-sad');}
-function renderHud(){const h=$('#hud');if(!S||['intro'].includes(S.step)&&!S.phases.length){h.hidden=true;return;}
- h.hidden=false;const p=cur();const total=S.phases.length;const pct=S.step==='result'?100:Math.round(S.pi/(total-1)*100);
- const collapsed=localStorageGet('zhinan-hud')==='c';
- h.className=collapsed?'hud-collapsed':'';
+function renderHud(){const h=$('#hud');if(!S||['intro'].includes(S.step)&&!S.phases.length){h.hidden=true;renderSide();return;}
+ h.hidden=false;h.className='';const p=cur();const total=S.phases.length;const pct=S.step==='result'?100:Math.round(S.pi/(total-1)*100);
  const pl=S.step==='result'?'畢業結算':S.step==='intro'?'開學前':phaseLabel(p);
- const ic=(e,t)=>`<span><em class="ic">${e}</em>${t}</span>`;
- h.innerHTML=`<div class="hud-in"><div class="hud-top"><span class="season">${S.step==='result'?ico('graduation-cap'):S.step==='intro'?ico('backpack'):seasonIcon(pl)}</span><div class="hud-phase">${esc(pl)}</div>
- <button class="hud-btn" data-act="toggleHud">${collapsed?'能力':'收合'}</button><button class="hud-btn" data-act="menu">選單</button></div>
- <div class="prog"><i style="width:${pct}%"></i></div>
- <div class="chips">${ic(moodIcon(S.mood),`心情 <b>${S.mood}</b>`)}${ic(ico('coins'),`存款 <b>${S.money.toLocaleString()}</b>`)}${ic(ico('books'),`學分 <b>${Math.floor(S.credits)}/${required()}</b>`)}${ic(ico('clipboard-text'),`必修 <b>${S.needReq?S.needReq.filter(n=>S.passed[n]).length+'/'+S.needReq.length:'—'}</b>`)}${ic(ico('chart-line-up'),`GPA <b>${S.gpas.length?avgGpa().toFixed(2):'—'}</b>`)}${S.lang?ic(ico('translate'),`語檢 <b>${S.lang.toFixed(1)}</b>`):''}${S.flang?ic(ico('globe-hemisphere-east'),`${FL_TESTS[S.flang.g].lang} <b>${flName(S.flang.g,S.flang.r)}</b>`):''}${S.flags&&S.flags.includes('交往')&&S.npc.cr?ic(ico('heart'),`${esc(S.npc.cr)} <b>${S.rel.cr}</b>`):''}</div>
- <div class="stats">${STATS.map(k=>`<div class="stat"><span>${k}</span><div class="bar"><i style="width:${S.st[k]}%"></i></div><em>${Math.floor(S.st[k])}</em></div>`).join('')}</div></div>`;}
+ h.innerHTML=`<div class="hb"><span class="lbl">${S.step==='result'?ico('graduation-cap'):S.step==='intro'?ico('backpack'):seasonIcon(pl)}${esc(pl)}</span><span class="sp"></span><span class="c2">${moodIcon(S.mood)} ${S.mood}</span><span class="c2">${ico('coins')} ${S.money.toLocaleString()}</span><button class="hbtn phone-btn" data-act="phone" aria-label="開啟手機">📱 手機</button></div><div class="hprog"><i style="width:${pct}%"></i></div>`;
+ renderSide();}
+/* ===== v3：學生證與遊戲內手機 ===== */
+const PH={app:null,open:false};
+const PH_APPS=[['status','狀態','📊'],['bank','銀行','💰'],['grade','成績','🎓'],['cal','行事曆','📅'],['msg','訊息','💬'],['photo','相簿','🖼️'],['set','設定','⚙️']];
+function sidNo(){const q=String(S.seed||'').toUpperCase().replace(/[^A-Z0-9]/g,'').padEnd(8,'0').slice(0,8);return `115-${q.slice(0,4)}-${q.slice(4,8)}`;}
+function sidCard(){const p=cur();const yn=['','一','二','三','四','五'][p?p.y:4]||'四';
+ return `<div class="sid"><div class="top">${LOGO}<div><b>${esc(SCHOOL)}</b><small>ZOO UNIVERSITY</small></div></div>
+ <div class="bd"><div class="pt">${esc((S.name||'?').slice(0,1))}</div><div><div class="nm">${esc(S.name||'')}</div><div class="dp">${esc(S.college)}・${esc(S.dept)}${S.group?'・'+esc(S.group):''}<br>${yn}年級</div></div></div>
+ <div class="no"><span>學號</span>${esc(sidNo())}</div></div>`;}
+function phoneBody(){
+ const A=PH.app;const back=A?`<button data-act="phoneHome">‹ 返回</button>`:'';
+ const close=PH.open?`<button data-act="phoneClose">關閉</button>`:'';
+ const nm=A?PH_APPS.find(x=>x[0]===A)[1]:'手機';
+ let c='';
+ if(!A)c=`<div class="pwelcome">${esc(S.name)}・${esc(phaseLabel(cur()))}</div><div class="pgrid">${PH_APPS.map(([k,l,e])=>`<button class="ptile" data-act="phoneApp" data-arg="${k}"><i>${e}</i>${l}</button>`).join('')}</div>`;
+ else if(A==='status'){const fr=friendsAt(0);
+  c=`${STATS.map(k=>`<div class="pst"><span>${k}</span><div class="bar"><i style="width:${S.st[k]}%"></i></div><em>${Math.floor(S.st[k])}</em></div>`).join('')}
+  <div style="height:8px"></div><div class="prow"><span>心情</span><span>${S.mood}</span></div><div class="prow"><span>學分</span><span>${Math.floor(S.credits)}／${required()}</span></div>
+  <div class="prow"><span>必修</span><span>${S.needReq?S.needReq.filter(n=>S.passed[n]).length+'／'+S.needReq.length:'—'}</span></div><div class="prow"><span>平均 GPA</span><span>${S.gpas.length?avgGpa().toFixed(2):'—'}</span></div>
+  ${S.lang?`<div class="prow"><span>語檢</span><span>${S.lang.toFixed(1)}</span></div>`:''}
+  <div class="prow"><span>感情</span><span>${S.npc.cr?`${esc(S.npc.cr)}・${S.flags.includes('交往')?'交往中':'曖昧中'}・${S.rel.cr}`:'單身'}</span></div>
+  ${fr.slice(0,3).map(n=>`<div class="prow"><span>${esc(n)}</span><span>${friendLabel(n)}・${S.fr[n].rel}</span></div>`).join('')}`;}
+ else if(A==='bank')c=`<div class="pbal">NT$ ${S.money.toLocaleString()}</div><div class="psub">目前存款（不會低於 0）</div><div class="prow"><span>家境</span><span>${esc(S.family||'—')}</span></div><div class="prow"><span>住處</span><span>${esc(S.housing)}</span></div><div class="prow"><span>打工</span><span>${esc(S.job||'沒有')}</span></div>`;
+ else if(A==='grade')c=`<div class="pbal">${S.gpas.length?avgGpa().toFixed(2):'—'}</div><div class="psub">平均 GPA・累計 ${Math.floor(S.credits)} 學分</div>${S.gpas.length?S.gpas.map(g=>`<div class="prow"><span>${esc(g.label)}</span><span>${g.gpa.toFixed(2)}</span></div>`).join(''):'<div class="psub">還沒有成績。</div>'}`;
+ else if(A==='cal')c=`<div class="pcal">${S.phases.map((q,i)=>`<div class="${i<S.pi?'done':i===S.pi?'now':''}"><i></i>${esc(phaseLabel(q))}</div>`).join('')}</div>`;
+ else if(A==='msg'){const fr=friendsAt(0);
+  c=`${S.npc.cr?`<div class="pph"><b>${esc(S.npc.cr)}</b><small>${S.flags.includes('交往')?'交往中':'曖昧中'}・親密度 ${S.rel.cr}</small></div>`:''}${['rm','sr','pf'].map(w=>S.npc[w]?`<div class="pph"><b>${esc(S.npc[w])}</b><small>${w==='rm'?(HOUSING[S.housing].dorm?'室友':'好友'):w==='sr'?'直屬'+(S.srMale?'學長':'學姊'):'導師'}</small></div>`:'').join('')}${fr.slice(0,4).map(n=>`<div class="pph"><b>${esc(n)}</b><small>${friendLabel(n)}</small></div>`).join('')}
+  ${S.log.slice(-14).reverse().map(l=>`<div class="bub">${esc(l)}</div>`).join('')||'<div class="psub">還沒有訊息。</div>'}`;}
+ else if(A==='photo'){const L=msList();
+  c=`${L.length?L.map(m=>`<div class="pph"><b>${esc(m.t)}</b><small>${esc(m.l)}</small></div>`).join(''):'<div class="psub" style="padding-top:14px">還沒有值得留下的照片。</div>'}<div class="pbtns"><button class="btn" data-act="achWall">成就牆</button><button class="btn" data-act="alumni">政大校友牆</button><button class="btn" data-act="review">目前為止的大學生活</button></div>`;}
+ else if(A==='set')c=`<div class="pbtns"><label class="f" style="margin:0">存檔碼（可貼到別的裝置繼續玩）</label><textarea readonly id="f-export">${esc(exportCode())}</textarea><button class="btn" data-act="copyExport">複製存檔碼</button><label class="f" style="margin:0">外觀</label>${themeRow()}<button class="btn" data-act="tipsToggle">${tipsOn()?'關閉新手提示':'開啟新手提示'}</button><button class="btn" data-act="restart">放棄這局，回到首頁</button><div class="psub" style="padding:0">Version ${VERSION}・建議 16 歲以上</div></div>`;
+ return `<div class="pbar">${back}<b>${nm}</b>${close}</div>${c}`;}
+function renderSide(){const el=$('#side');if(!el)return;
+ if(!S||!S.phases||!S.phases.length||S.step==='create'){el.hidden=true;return;}
+ el.hidden=false;el.innerHTML=sidCard()+`<div class="phone"><div class="pscr">${PH.open?phoneBodyDesktopHome():phoneBody()}</div></div>`;}
+function phoneBodyDesktopHome(){const o=PH.open;PH.open=false;const r=phoneBody();PH.open=o;return r;}
+function openPhoneOverlay(){$('#panel').innerHTML=`<div class="panel phone-ov" data-act="phoneClose"><div class="pscr" data-stop="1">${phoneBody()}</div></div>`;}
+function refreshPhone(){if(PH.open)openPhoneOverlay();renderSide();}
 function localStorageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function localStorageSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
@@ -1499,8 +1652,8 @@ function openReview(){const fr=friendsAt(0);const st=S.story||{};
  <button class="btn ghost" data-act="closeMenu">關閉</button></div></div>`;}
 /* 版本公告：VERSION_NOTES 只放「目前這個版本」的更新內容。
    之後每次改版：把 VERSION 改成新版號，並把 VERSION_NOTES 整個換成那一版的更新，不保留舊版的條目。 */
-const VERSION='2.3.0';
-const VERSION_NOTES=['日後談改成畢業三年、五年、十年後三個長篇章節：職涯隨時間發展，加入對白與心聲，並依你在遊戲中的感情與朋友紀錄產生不同結局','新增直屬學長姐、直屬學弟妹成為戀人的事件','新增關係中的親密事件（淡出處理）、不忠與被發現的後果，以及單身時的一夜情事件','遊戲內容分級調整為 16+：含戀愛、親密暗示與不忠情節，不含露骨描寫'];
+const VERSION='3.0.0-beta';
+const VERSION_NOTES=['全新介面：深海軍藍主題、頂端細狀態列、學生證與遊戲內手機（七個 App），網頁版為雙欄版面','事件選項改成單選清單，並以成功率（綠／黃／紅）取代難度數字','畢業結算新增藍色畢業證書，日後談改成依時間分段的章節','（測試版）部分次要畫面仍沿用舊版型，只套用新配色'];
 function versionCard(){return `<div class="card small"><h3 style="margin-top:0">Version ${VERSION} 更新重點</h3><ul style="margin:0;padding-left:20px">${VERSION_NOTES.map(n=>`<li style="margin:4px 0">${esc(n)}</li>`).join('')}</ul></div>`;}
 function viewStart(){const sv=loadSave();const qs=new URLSearchParams(location.search).get('seed');const fc=urlCmp();const achN=Object.keys(achStore().u).length;
  return `<div class="card hero"><span class="stamp" aria-hidden="true">115 學年<br>新生報到</span><p class="eyebrow">${LOGO}Beneath Mount Zhinan</p><h1>指南山腳下</h1><p>${SCHOOL}四年人生模擬器。每學期分配時間、面對突發事件，畢業時決定你的人生方向。</p>
@@ -1643,13 +1796,22 @@ function viewCrisis(){const I=S.rel.cr;return `<div class="card"><p class="muted
  <p>${esc(S.npc.cr)}約你在景美溪河堤見面，沉默了很久才開口：「我們最近，好像只剩下傳訊息了。」</p>
  <p class="muted small">目前親密度 ${I}。親密度越高，越有機會挽回。</p>
  ${CRISIS_OPTS.map((o,i)=>`<button class="btn" data-act="crisis" data-arg="${i}">${esc(o.t)}</button>`).join('')}</div>`;}
+function successRate(stat,dc){
+ const bonus=((stat==='社交'&&S.dept==='心理學系')||(S.dept==='哲學系'&&stat==='學業')?2:0)-(S.ptrait==='社恐'&&stat==='社交'?2:0)-(S.ptrait==='夜貓子'&&S.sub&&EARLY_EV.includes(S.sub.ev)?2:0)+(stat==='才藝'&&(S.items||[]).includes('相機')?2:0);
+ const base=Math.floor(S.st[stat]/5)+S.luck+bonus+(S.mood>=80?1:S.mood<=25?-1:0);
+ let n=0;for(let r=2;r<=19;r++)if(r+base>=dc)n++;return Math.round((n+1)/20*100);}
+function rateChip(o){const st=o[1],dc=o[2];
+ if(st&&dc!=null&&S.st&&S.st[st]!=null){const p=successRate(st,dc);return `<span class="rate ${p>=65?'g':p>=35?'y':'r'}"><i></i>成功率 ${p}%</span>`;}
+ return o[7]?'<span class="rate n">視情況</span>':'<span class="rate n">不需判定</span>';}
+const EV_EMO=[[/考|成績|期中|期末|報告|專題|論文|學程|獎學金/,'📝'],[/戀|心動|告白|約會|曖昧|情|{cr}/,'💗'],[/社團|系學會|宿營|系烤|社課|迎新/,'🎪'],[/交換|出國|海外|機場|語言/,'✈️'],[/實習|徵才|履歷|職|面試|打工|家教/,'💼'],[/雨|颱風|山|夜爬|河堤/,'⛰️'],[/貓/,'🐱'],[/錢|借|月底|存款|房租/,'💰'],[/室友|宿舍|停電/,'🏠'],[/歌|表演|舞台|比賽|競賽/,'🎤'],[/書|圖書館|讀/,'📚'],[/病|感冒/,'🤒'],[/朋友|同學|直屬|學長|學姊/,'🤝']];
+function evEmoji(ev){const t=(ev.title||'')+(ev.text||'');for(const [re,e] of EV_EMO)if(re.test(t))return e;return '📌';}
 function viewEvent(){const ev=EVENTS.find(e=>e.id===S.sub.ev);const r=S.sub.evRes;
- if(!r)return `<div class="card"><p class="muted small">${esc(phaseLabel(cur()))}・事件${S.sub.evTotal?` ${Math.min(S.sub.evN||1,S.sub.evTotal)}／${S.sub.evTotal}`:''}</p><h2>${esc(fill(ev.title))}</h2><p>${esc(fill(ev.text))}</p>
- ${evOpts(ev).map((o,i)=>{const c=optCost(o);return `<button class="btn" data-act="opt" data-arg="${i}">${esc(fill(o[0]))}<small>${o[9]?esc(fill(o[9])):(o[1]?`${o[1]}判定`:'必定發生')}${c?`・需 ${c.toLocaleString()} 元`:''}${c>S.money?' <b style="color:var(--accent)">存款不足</b>':''}</small></button>`;}).join('')}
- ${evOpts(ev).every(o=>optCost(o)>S.money)?`<button class="btn ghost" data-act="opt" data-arg="-1">存款不足，只能錯過<small>心情−2</small></button>`:''}</div>`;
+ if(!r){const os=evOpts(ev);return `<div class="card"><div class="evart"><span class="e1">${evEmoji(ev)}</span><span class="e2">${esc(phaseLabel(cur()))}${S.sub.evTotal?`・事件 ${Math.min(S.sub.evN||1,S.sub.evTotal)}／${S.sub.evTotal}`:''}</span></div><h2>${esc(fill(ev.title))}</h2><p>${esc(fill(ev.text))}</p>
+ ${os.map((o,i)=>{const c=optCost(o);const note=o[9]?esc(fill(o[9])):'';return `<button class="orow" data-act="opt" data-arg="${i}"><span class="olab">${esc(fill(o[0]))}</span>${rateChip(o)}${(note||c)?`<small>${note}${c?`${note?'・':''}需 ${c.toLocaleString()} 元`:''}${c>S.money?' <b style="color:var(--accent)">存款不足</b>':''}</small>`:''}</button>`;}).join('')}
+ ${os.every(o=>optCost(o)>S.money)?`<button class="orow" data-act="opt" data-arg="-1"><span class="olab">存款不足，只能錯過</span><span class="rate n">心情 −2</span></button>`:''}</div>`;}
  const o=[r.opt||'錯過'];
- return `<div class="card"><p class="muted small">${esc(fill(ev.title))}・你選擇了「${esc(fill(o[0]))}」</p>
- ${r.check?`<p class="result-tier t${r.tier}">${TIER_NAME[r.tier]}</p><p class="muted small">${r.check.stat}判定：擲出 ${r.check.roll}${r.check.tot!=null?`，總分 ${r.check.tot}`:''}，難度 ${r.check.dc}</p>`:''}
+ return `<div class="card"><div class="evart"><span class="e1">${evEmoji(ev)}</span><span class="e2">${esc(fill(ev.title))}</span></div><p class="muted small">你選擇了「${esc(fill(o[0]))}」</p>
+ ${r.check?`<p class="result-tier t${r.tier}">${TIER_NAME[r.tier]}</p><p class="muted small">${r.check.stat}判定：擲出 ${r.check.roll}${r.check.dc!=null&&S.st[r.check.stat]!=null?`（當時成功率約 ${successRate(r.check.stat,r.check.dc)}%）`:''}</p>`:''}
  <p>${esc(r.text)}</p>${fxHtml(r.fx)}<button class="btn primary" data-act="next" style="margin-top:14px">繼續</button></div>`;}
 function viewMid(){const m=S.sub.mid;return `<div class="card"><h2>期中考</h2>
  <p>${m.m>0?'考卷發下來，每一題都寫得出來。期末成績會更有底氣。':m.m<0?'有好幾題完全沒看過，期末得加把勁了。':'大部分都會寫，表現中規中矩。'}</p>
@@ -1754,8 +1916,27 @@ function timelineHtml(){const L=msList();if(!L.length)return '<p class="muted sm
  return `<div style="display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;-webkit-overflow-scrolling:touch">${L.map(m=>`<div style="flex:0 0 112px;border-top:3px solid var(--green2);padding-top:6px"><div class="muted small">${esc(m.l)}</div><div class="small"><b>${esc(m.t)}</b></div></div>`).join('')}</div>`;}
 function cmpHtml(){const f=S.cmp,me=cmpSummary();const row=(k,a,b)=>`<tr><td>${k}</td><td>${esc(String(a))}</td><td>${esc(String(b))}</td></tr>`;const oc=o=>o===2?'大成功':o===1?'成功':'失敗';
  return `<h3>同一個 Seed，不同的人生</h3><table class="g"><tr><th></th><th>你</th><th>${esc(f.n||'朋友')}</th></tr>${row('科系',me.d,f.d||'')}${row('職涯',`${me.c}・${oc(me.o)}`,`${f.c}・${oc(f.o)}`)}${row('平均 GPA',me.g.toFixed(2),Number(f.g||0).toFixed(2))}${row('交換',me.x||'沒有',f.x||'沒有')}${row('感情',me.l,f.l||'')}${row('畢業',me.y+' 年',(f.y||4)+' 年')}${row('稱號',me.t.join('、')||'—',(f.t||[]).join('、')||'—')}</table>`;}
+function cnYear(n){return String(n).replace(/\d/g,d=>'〇一二三四五六七八九'[d]);}
+function certHtml(){
+ const DEG={'外國語文學院':'文學士','文學院':'文學士','傳播學院':'文學士','社會科學學院':'社會科學學士','商學院':'商學士','法學院':'法學士','理學院':'理學士','資訊學院':'理學士','教育學院':'教育學士','國際事務學院':'政治學士'};
+ const deg=DEG[S.college]||'學士',yr=115+(S.delayed?4:3);
+ const no=1150000+(String(S.seed||'').split('').reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%9000);
+ const corner='<div class="cn %s"><svg viewBox="0 0 40 40" fill="none" stroke="#5f7fc4"><path d="M2 38V6a4 4 0 0 1 4-4h32" stroke-width="1.6"/><path d="M8 38V12a4 4 0 0 1 4-4h26" stroke-width="1"/><circle cx="12" cy="12" r="2.4" fill="#5f7fc4" stroke="none"/></svg></div>';
+ const hon=[];if((S.titles.書卷||0)>0)hon.push(`🏅 書卷獎 ×${S.titles.書卷}`);if(S.ex&&S.ex.accepted)hon.push('🌏 交換生');if(!S.delayed)hon.push('🎓 準時畢業');
+ return `<div class="cert3">${['c1','c2','c3','c4'].map(c=>corner.replace('%s',c)).join('')}
+ <svg class="wm" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#1f3a6e" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="#1f3a6e" stroke-width="1"/><path d="M14 66 L36 38 L50 56 L66 32 L88 66Z" fill="#1f3a6e"/><path d="M14 72h72" stroke="#1f3a6e" stroke-width="2"/></svg>
+ <div class="no2">動大學字第<br>${no} 號</div>
+ <div class="ct"><svg class="crest" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#1f3a6e"/><circle cx="50" cy="50" r="42" fill="none" stroke="#8fb0ee" stroke-width="2"/><path d="M20 66 L38 42 L50 58 L64 36 L82 66Z" fill="#fff" opacity=".95"/><path d="M20 72h62" stroke="#8fb0ee" stroke-width="2.5"/><circle cx="68" cy="30" r="5" fill="#8fb0ee"/></svg>
+ <div class="sch">${esc(SCHOOL)}</div><div class="en">ZOO UNIVERSITY</div><h1>畢業證書</h1><div class="dp2">DIPLOMA</div>
+ <div class="nm3">${esc(S.name)}</div>
+ <p class="tx">君於本校<b>${esc(S.college)}${esc(S.dept)}${S.group?esc(S.group):''}</b>修業${S.delayed?'五':'四'}年，修畢規定課程，成績及格，依學位授予法授予<b>${deg}</b>學位，特此證明。</p>
+ ${hon.length?`<div class="hon">${hon.map(h=>`<span>${h}</span>`).join('')}</div>`:''}
+ <p class="dt">中華民國${cnYear(yr)}年六月二十日</p>
+ <div class="sg"><div class="l"><i></i>校　長　（簽章）</div><div class="seal">動物園<br>大學<br>之印</div><div class="l" style="text-align:right"><i></i>系主任　（簽章）</div></div></div>
+ ${S.talent?`<div class="tal">天賦<br>${esc(String(S.talent).slice(0,3))}</div>`:''}</div>`;}
+function epiHtml(){return (S.epilogue||[]).map(([h,x])=>`<div class="chap"><span class="tm">${esc(h)}</span>${String(x).split('\n\n').map(q=>`<p>${esc(q)}</p>`).join('')}</div>`).join('');}
 function viewResult(){if(localStorageGet(TIPS_KEY)!=='on')localStorageSet(TIPS_KEY,'off');if(!S.epilogue){S.epilogue=makeEpilogue();S.reunion=makeReunion();save();}if(!S.reunion){S.reunion=makeReunion();save();}const newAch=achEvaluate();save();const t=computeTitles(),c=S.career,np=topNpc();S.sub.titlesCache=t;
- return `<div class="card"><h2>畢業結算</h2><div class="share" id="share-box"><p class="muted small">正在產生結算圖…</p></div>
+ return `${certHtml()}<div class="card"><h2>畢業結算</h2><div class="share" id="share-box"><p class="muted small">正在產生結算圖…</p></div>
  <div class="row" style="margin-top:12px"><button class="btn primary" data-act="download">下載結算圖</button><button class="btn" data-act="copyLink" style="text-align:center">複製分享連結</button></div></div>
  <div class="card"><h3 style="margin-top:0">${esc(S.name)}・${esc(S.college)}${esc(S.dept)}</h3>
  <p>${esc(summary())}</p>
@@ -1765,7 +1946,7 @@ function viewResult(){if(localStorageGet(TIPS_KEY)!=='on')localStorageSet(TIPS_K
  ${S.club?`<tr><td>社團</td><td class="r">${esc(S.club.name)}</td></tr>`:''}${S.flags.includes('交往')&&S.npc.cr?`<tr><td>感情</td><td class="r">${esc(S.npc.cr)}・親密度 ${S.rel.cr}${S.proposal&&S.proposal.asked?(S.proposal.ok?'・求婚成功':'・求婚被婉拒'):''}</td></tr>`:''}<tr><td>延畢</td><td class="r">${S.delayed?'是':'否'}</td></tr>
  <tr><td>個人特質</td><td class="r">${esc(S.ptrait||'—')}</td></tr>${friendsAt(0).length?`<tr><td>四年最好的朋友</td><td class="r">${friendsAt(0).slice(0,3).map(n=>`${esc(n)}（${friendLabel(n)}）`).join('、')}</td></tr>`:''}
  ${np?`<tr><td>最重要的人</td><td class="r">${esc(np.l)} ${esc(np.n)}</td></tr>`:''}<tr><td>Seed</td><td class="r">${esc(S.seed)}</td></tr></table>
- ${(S.epilogue||[]).length?`<h3>日後談</h3>${S.epilogue.map(([h,x])=>`<p style="margin:14px 0 4px"><b>${esc(h)}</b></p>${String(x).split('\n\n').map(q=>`<p style="margin:0 0 8px">${esc(q)}</p>`).join('')}`).join('')}`:''}
+ ${(S.epilogue||[]).length?`<h3>日後談</h3>${epiHtml()}`:''}
  ${(S.reunion||[]).length?`<details style="margin-top:10px"><summary><b>番外：十年後的同學會</b></summary>${S.reunion.map(x=>`<p class="small" style="margin:6px 0">${esc(x)}</p>`).join('')}</details>`:''}
  <h3>人生年表</h3>${timelineHtml()}
  ${newAch.length?`<h3>本局新解鎖的成就</h3><p>${newAch.map(x=>`<span class="tag gold">${ico('medal')} ${esc(x)}</span>`).join(' ')}</p>`:''}
@@ -1784,53 +1965,53 @@ function drawCard(){
  let cv;try{cv=document.createElement('canvas');cv.width=1080;cv.height=1560;}catch(e){return null;}
  const g=cv.getContext&&cv.getContext('2d');if(!g)return null;
  const F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';const c=S.career;
- g.fillStyle='#f1f3ef';g.fillRect(0,0,1080,1560);g.strokeStyle='rgba(28,36,48,.07)';g.lineWidth=2;for(let i=0;i<=1080;i+=36){g.beginPath();g.moveTo(i,0);g.lineTo(i,1560);g.stroke();}for(let j=0;j<=1560;j+=36){g.beginPath();g.moveTo(0,j);g.lineTo(1080,j);g.stroke();}
- g.fillStyle='#23473c';g.fillRect(0,0,1080,330);
+ g.fillStyle='#f4f6fa';g.fillRect(0,0,1080,1560);g.strokeStyle='rgba(28,36,48,.07)';g.lineWidth=2;for(let i=0;i<=1080;i+=36){g.beginPath();g.moveTo(i,0);g.lineTo(i,1560);g.stroke();}for(let j=0;j<=1560;j+=36){g.beginPath();g.moveTo(0,j);g.lineTo(1080,j);g.stroke();}
+ g.fillStyle='#1f3a6e';g.fillRect(0,0,1080,330);
  // 右上角的遊戲標誌（與 LOGO 同一組座標，放大 2.8 倍）
  {const X=u=>862+u*2.8,Y=v=>26+v*2.8,poly=(c,pts)=>{g.fillStyle=c;g.beginPath();pts.forEach(([u,v],i)=>i?g.lineTo(X(u),Y(v)):g.moveTo(X(u),Y(v)));g.closePath();g.fill();},dot=(c,u,v,r)=>{g.fillStyle=c;g.beginPath();g.arc(X(u),Y(v),r*2.8,0,7);g.fill();};
-  poly('#f2f4ea',[[6,49],[23,22],[32,34],[43,16],[58,49]]);poly('#c4432b',[[27,34],[37,34],[37,49],[27,49]]);poly('#c4432b',[[24.5,34.4],[32,25],[39.5,34.4]]);dot('#f2f4ea',32,39,2.4);dot('#ffd84d',15,15,4.5);}
- g.fillStyle='#1a382f';g.beginPath();g.moveTo(0,330);g.lineTo(300,200);g.lineTo(520,290);g.lineTo(760,170);g.lineTo(1080,300);g.lineTo(1080,330);g.closePath();g.fill();
+  poly('#ffffff',[[6,49],[23,22],[32,34],[43,16],[58,49]]);poly('#2f559c',[[27,34],[37,34],[37,49],[27,49]]);poly('#2f559c',[[24.5,34.4],[32,25],[39.5,34.4]]);dot('#ffffff',32,39,2.4);dot('#cfe0ff',15,15,4.5);}
+ g.fillStyle='#16294f';g.beginPath();g.moveTo(0,330);g.lineTo(300,200);g.lineTo(520,290);g.lineTo(760,170);g.lineTo(1080,300);g.lineTo(1080,330);g.closePath();g.fill();
  // 黑板的粉筆框與木頭粉筆槽
  g.strokeStyle='rgba(242,244,234,.3)';g.lineWidth=3;g.strokeRect(24,24,1032,278);
- g.fillStyle='#a8733a';g.fillRect(0,316,1080,16);g.fillStyle='#7c5226';g.fillRect(0,330,1080,4);
- g.fillStyle='#ffd84d';g.font=`600 30px ${F}`;g.fillText('指南山腳下・'+SCHOOL+'畢業紀念',64,84);
+ g.fillStyle='#5f7fc4';g.fillRect(0,316,1080,16);g.fillStyle='#3b5ba0';g.fillRect(0,330,1080,4);
+ g.fillStyle='#cfe0ff';g.font=`600 30px ${F}`;g.fillText('指南山腳下・'+SCHOOL+'畢業紀念',64,84);
  g.fillStyle='#ffffff';g.font=`800 76px ${F}`;g.fillText(S.name,64,180);
- g.font=`400 32px ${F}`;g.fillStyle='#dfe5d6';g.fillText(`${S.college}・${S.dept}`,64,234);
+ g.font=`400 32px ${F}`;g.fillStyle='#dbe7fb';g.fillText(`${S.college}・${S.dept}`,64,234);
  g.font=`400 26px ${F}`;g.fillText(`Seed ${S.seed}　天賦 ${S.talent}　GPA ${avgGpa().toFixed(2)}`,64,280);
  // 職涯
- g.fillStyle='#ffffff';rr(g,48,370,984,200,24);g.fill();g.strokeStyle='#1c2430';g.lineWidth=4;g.stroke();
- const col=c.outcome===2?'#a85a0a':c.outcome===1?'#177a52':c.outcome===0?'#a85a0a':'#b23a22';
+ g.fillStyle='#ffffff';rr(g,48,370,984,200,24);g.fill();g.strokeStyle='#18202f';g.lineWidth=4;g.stroke();
+ const col=c.outcome===2?'#1f3a6e':c.outcome===1?'#177a52':c.outcome===0?'#1f3a6e':'#b23a22';
  g.fillStyle=col;g.font=`700 30px ${F}`;g.fillText(`${c.name}・${OUTCOME_NAME(c.outcome)}`,84,426);
- g.fillStyle='#1c2430';g.font=`800 52px ${F}`;g.fillText(c.title,84,494);
- g.fillStyle='#5a6472';g.font=`400 24px ${F}`;g.fillText(`成功率 ${Math.round(c.prob*100)}%　當初推薦：${c.rec}`,84,540);
+ g.fillStyle='#18202f';g.font=`800 52px ${F}`;g.fillText(c.title,84,494);
+ g.fillStyle='#5b6784';g.font=`400 24px ${F}`;g.fillText(`成功率 ${Math.round(c.prob*100)}%　當初推薦：${c.rec}`,84,540);
  // GPA 折線
- g.fillStyle='#ffffff';rr(g,48,600,560,360,24);g.fill();g.strokeStyle='#1c2430';g.lineWidth=4;g.stroke();
- g.fillStyle='#1c2430';g.font=`700 28px ${F}`;g.fillText('每學期 GPA',84,650);
- const gs=S.gpas,x0=90,x1=570,y0=700,y1=920;g.strokeStyle='#d6dbd8';g.lineWidth=2;
- [0,1,2,3,4].forEach(v=>{const y=y1-(v/4)*(y1-y0);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.fillStyle='#5a6472';g.font=`400 20px ${F}`;g.fillText(String(v),x0-28,y+7);});
- if(gs.length){g.strokeStyle='#c4432b';g.lineWidth=5;g.beginPath();gs.forEach((p,i)=>{const x=gs.length===1?(x0+x1)/2:x0+i*(x1-x0)/(gs.length-1),y=y1-(p.gpa/4)*(y1-y0);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
-  gs.forEach((p,i)=>{const x=gs.length===1?(x0+x1)/2:x0+i*(x1-x0)/(gs.length-1),y=y1-(p.gpa/4)*(y1-y0);g.fillStyle=p.label.includes('交換')?'#177a52':'#c4432b';g.beginPath();g.arc(x,y,9,0,7);g.fill();});}
+ g.fillStyle='#ffffff';rr(g,48,600,560,360,24);g.fill();g.strokeStyle='#18202f';g.lineWidth=4;g.stroke();
+ g.fillStyle='#18202f';g.font=`700 28px ${F}`;g.fillText('每學期 GPA',84,650);
+ const gs=S.gpas,x0=90,x1=570,y0=700,y1=920;g.strokeStyle='#dbe2ee';g.lineWidth=2;
+ [0,1,2,3,4].forEach(v=>{const y=y1-(v/4)*(y1-y0);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.fillStyle='#5b6784';g.font=`400 20px ${F}`;g.fillText(String(v),x0-28,y+7);});
+ if(gs.length){g.strokeStyle='#2f559c';g.lineWidth=5;g.beginPath();gs.forEach((p,i)=>{const x=gs.length===1?(x0+x1)/2:x0+i*(x1-x0)/(gs.length-1),y=y1-(p.gpa/4)*(y1-y0);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
+  gs.forEach((p,i)=>{const x=gs.length===1?(x0+x1)/2:x0+i*(x1-x0)/(gs.length-1),y=y1-(p.gpa/4)*(y1-y0);g.fillStyle=p.label.includes('交換')?'#177a52':'#2f559c';g.beginPath();g.arc(x,y,9,0,7);g.fill();});}
  // 雷達
- g.fillStyle='#ffffff';rr(g,632,600,400,360,24);g.fill();g.strokeStyle='#1c2430';g.lineWidth=4;g.stroke();
- g.fillStyle='#1c2430';g.font=`700 28px ${F}`;g.fillText('能力',668,650);
- const cx=832,cy=792,R=105;g.strokeStyle='#d6dbd8';g.lineWidth=2;
+ g.fillStyle='#ffffff';rr(g,632,600,400,360,24);g.fill();g.strokeStyle='#18202f';g.lineWidth=4;g.stroke();
+ g.fillStyle='#18202f';g.font=`700 28px ${F}`;g.fillText('能力',668,650);
+ const cx=832,cy=792,R=105;g.strokeStyle='#dbe2ee';g.lineWidth=2;
  [0.33,0.66,1].forEach(f=>{g.beginPath();STATS.forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/3;const x=cx+Math.cos(a)*R*f,y=cy+Math.sin(a)*R*f;i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();g.stroke();});
- g.fillStyle='rgba(196,67,43,.22)';g.strokeStyle='#c4432b';g.lineWidth=4;g.beginPath();
+ g.fillStyle='rgba(196,67,43,.22)';g.strokeStyle='#2f559c';g.lineWidth=4;g.beginPath();
  STATS.forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/3,f=S.st[k]/100;const x=cx+Math.cos(a)*R*f,y=cy+Math.sin(a)*R*f;i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();g.fill();g.stroke();
- g.fillStyle='#1c2430';g.font=`400 22px ${F}`;g.textAlign='center';
+ g.fillStyle='#18202f';g.font=`400 22px ${F}`;g.textAlign='center';
  STATS.forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/3;g.fillText(`${k} ${Math.floor(S.st[k])}`,cx+Math.cos(a)*(R+34),cy+Math.sin(a)*(R+34)+8);});g.textAlign='left';
  // 人生年表
- g.fillStyle='#ffffff';rr(g,48,990,984,190,24);g.fill();g.strokeStyle='#1c2430';g.lineWidth=4;g.stroke();g.fillStyle='#1c2430';g.font=`700 28px ${F}`;g.fillText('人生年表',84,1040);
- {const L=msList().slice(-6);const lx0=110,lx1=1000,ly=1090;g.strokeStyle='#aeb7ba';g.lineWidth=3;g.beginPath();g.moveTo(lx0-20,ly);g.lineTo(lx1,ly);g.stroke();
-  L.forEach((m,i)=>{const x=L.length===1?(lx0+lx1)/2:lx0+i*(lx1-lx0-60)/(L.length-1);g.fillStyle='#c4432b';g.beginPath();g.arc(x,ly,10,0,7);g.fill();
-   g.fillStyle='#5a6472';g.font=`400 18px ${F}`;g.fillText(m.l.replace('學期',''),x-14,ly+36);g.fillStyle='#1c2430';g.font=`600 20px ${F}`;g.font=`600 19px ${F}`;g.fillText(m.t.length>7?m.t.slice(0,7)+'…':m.t,x-14,ly+64);});
-  if(!L.length){g.fillStyle='#5a6472';g.font=`400 22px ${F}`;g.fillText('平凡而踏實的四年',84,ly+10);}}
+ g.fillStyle='#ffffff';rr(g,48,990,984,190,24);g.fill();g.strokeStyle='#18202f';g.lineWidth=4;g.stroke();g.fillStyle='#18202f';g.font=`700 28px ${F}`;g.fillText('人生年表',84,1040);
+ {const L=msList().slice(-6);const lx0=110,lx1=1000,ly=1090;g.strokeStyle='#b9c6e0';g.lineWidth=3;g.beginPath();g.moveTo(lx0-20,ly);g.lineTo(lx1,ly);g.stroke();
+  L.forEach((m,i)=>{const x=L.length===1?(lx0+lx1)/2:lx0+i*(lx1-lx0-60)/(L.length-1);g.fillStyle='#2f559c';g.beginPath();g.arc(x,ly,10,0,7);g.fill();
+   g.fillStyle='#5b6784';g.font=`400 18px ${F}`;g.fillText(m.l.replace('學期',''),x-14,ly+36);g.fillStyle='#18202f';g.font=`600 20px ${F}`;g.font=`600 19px ${F}`;g.fillText(m.t.length>7?m.t.slice(0,7)+'…':m.t,x-14,ly+64);});
+  if(!L.length){g.fillStyle='#5b6784';g.font=`400 22px ${F}`;g.fillText('平凡而踏實的四年',84,ly+10);}}
  // 稱號與總結
- g.fillStyle='#ffffff';rr(g,48,1205,984,290,24);g.fill();g.strokeStyle='#1c2430';g.lineWidth=4;g.stroke();
+ g.fillStyle='#ffffff';rr(g,48,1205,984,290,24);g.fill();g.strokeStyle='#18202f';g.lineWidth=4;g.stroke();
  const t=(S.sub.titlesCache||computeTitles()).slice(0,8);let tx=84,ty=1261;g.font=`600 24px ${F}`;
- t.forEach(s=>{const w=g.measureText(s).width+32;if(tx+w>1000){tx=84;ty+=52;}g.fillStyle='#fff3b0';rr(g,tx,ty-30,w,42,21);g.fill();g.fillStyle='#6b4e00';g.fillText(s,tx+16,ty);tx+=w+12;});
- g.fillStyle='#1c2430';g.font=`400 28px ${F}`;wrapText(g,summary(),84,ty+64,912,42);
- g.fillStyle='#5a6472';g.font=`400 20px ${F}`;g.fillText('虛構作品，與任何真實學校無關',64,1535);
+ t.forEach(s=>{const w=g.measureText(s).width+32;if(tx+w>1000){tx=84;ty+=52;}g.fillStyle='#eaf0fb';rr(g,tx,ty-30,w,42,21);g.fill();g.fillStyle='#1f3a6e';g.fillText(s,tx+16,ty);tx+=w+12;});
+ g.fillStyle='#18202f';g.font=`400 28px ${F}`;wrapText(g,summary(),84,ty+64,912,42);
+ g.fillStyle='#5b6784';g.font=`400 20px ${F}`;g.fillText('虛構作品，與任何真實學校無關',64,1535);
  return cv;}
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 let CARD_URL=null;
@@ -1919,7 +2100,7 @@ const ACT={
  copyLink(){copyText(shareUrl());},
  again(){clearSave();S=null;history.replaceState&&history.replaceState(null,'',location.pathname);render();},
  toggleHud(){localStorageSet('zhinan-hud',localStorageGet('zhinan-hud')==='c'?'o':'c');renderHud();},
- menu(){openMenu();},review(){openReview();},
+ menu(){openMenu();},review(){openReview();},phone(){PH.open=true;PH.app=null;openPhoneOverlay();},phoneClose(){PH.open=false;$('#panel').innerHTML='';},phoneApp(a){PH.app=a;refreshPhone();},phoneHome(){PH.app=null;refreshPhone();},
  theme(k){if(k==='auto')localStorageSet(THEME_KEY,'');else localStorageSet(THEME_KEY,k);applyTheme();if($('#panel').innerHTML)openMenu();else render();},
  tipsToggle(){localStorageSet(TIPS_KEY,tipsOn()?'off':'on');if(S&&!tipsOn())S.tipSeen=[];openMenu();render();},
  tipHide(k){if(S){S.tipSeen=(S.tipSeen||[]).concat(k);save();}render();},achWall(){openAch();},alumni(){openAlumni();},
